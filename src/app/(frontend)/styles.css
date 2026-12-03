@@ -1,0 +1,2166 @@
+@import 'tailwindcss';
+
+:root {
+  --midnight: #080518;
+  --deep: #100b24;
+  --mystic: #241443;
+  --violet: #7653b5;
+  --lavender: #b99ae8;
+  --gold: #d6ae62;
+  --gold-light: #f5d99c;
+  --white: #f5f0ff;
+  --muted: #c4b8d8;
+  --line: rgba(214, 174, 98, 0.28);
+  --glass: rgba(28, 15, 54, 0.72);
+  --shadow: 0 28px 80px rgba(4, 2, 16, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(118, 83, 181, 0.24), transparent 28rem),
+    radial-gradient(circle at 88% 42%, rgba(91, 38, 139, 0.2), transparent 30rem), var(--midnight);
+  color: var(--white);
+  font-family: var(--font-thai), sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  background-image: radial-gradient(circle, rgba(245, 217, 156, 0.44) 0.7px, transparent 0.9px);
+  background-size: 48px 48px;
+  content: '';
+  inset: 0;
+  opacity: 0.17;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  color: inherit;
+}
+.shell {
+  margin-inline: auto;
+  max-width: 1240px;
+  width: calc(100% - 3rem);
+}
+.muted {
+  color: var(--muted);
+}
+.figma-custom-code-fragment {
+  display: contents;
+}
+.figma-bypass-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-200%);
+  z-index: 100;
+}
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  background: linear-gradient(to bottom, rgba(8, 5, 24, 0.94), rgba(8, 5, 24, 0.68));
+  border-bottom: 1px solid rgba(214, 174, 98, 0.15);
+  backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  align-items: center;
+  display: flex;
+  gap: 2rem;
+  height: 5.25rem;
+}
+.brand {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+}
+.brand-moon {
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 12px rgba(214, 174, 98, 0.7));
+  font-size: 2.75rem;
+  line-height: 1;
+}
+.brand strong {
+  color: var(--gold-light);
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+.brand small {
+  color: var(--lavender);
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 0.76rem;
+  font-style: italic;
+  margin-top: 0.28rem;
+  letter-spacing: 0.05em;
+}
+.desktop-nav {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 1.35rem;
+  justify-content: center;
+}
+.desktop-nav a {
+  color: #d8cce7;
+  font-size: 0.82rem;
+  position: relative;
+  white-space: nowrap;
+}
+.desktop-nav a::after {
+  background: var(--gold);
+  bottom: -0.55rem;
+  content: '';
+  height: 1px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.25s;
+  width: 100%;
+}
+.desktop-nav a:hover {
+  color: var(--gold-light);
+}
+.desktop-nav a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+.header-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.65rem;
+}
+.dashboard-link {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  height: 2.4rem;
+  place-items: center;
+  width: 2.4rem;
+}
+.login-button,
+.menu-button {
+  background: rgba(44, 22, 75, 0.7);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0.65rem 1.15rem;
+}
+.login-button:hover {
+  box-shadow: 0 0 20px rgba(214, 174, 98, 0.28);
+}
+.menu-button {
+  display: none;
+  font-size: 1.2rem;
+  padding: 0.45rem 0.8rem;
+}
+.mobile-nav {
+  background: rgba(11, 6, 28, 0.98);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  left: 0;
+  padding: 1rem 1.5rem 1.5rem;
+  position: fixed;
+  right: 0;
+  top: 5.25rem;
+  z-index: 49;
+}
+.mobile-nav a {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.8rem;
+}
+.mobile-nav a.active {
+  color: var(--gold-light);
+}
+
+.hero {
+  min-height: calc(100svh - 5.25rem);
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  background-image: url('/images/cosmic-oracle-hero.png');
+  background-position: center;
+  background-size: cover;
+  content: '';
+  inset: 0;
+  position: absolute;
+  z-index: -3;
+}
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 5, 24, 0.98) 0%,
+      rgba(8, 5, 24, 0.75) 37%,
+      rgba(8, 5, 24, 0.08) 72%
+    ),
+    linear-gradient(0deg, var(--midnight) 0%, transparent 28%);
+  inset: 0;
+  position: absolute;
+  z-index: -2;
+}
+.stars {
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+.stars::before,
+.stars::after {
+  animation: twinkle 4s ease-in-out infinite alternate;
+  background-image: radial-gradient(circle, var(--gold-light) 1px, transparent 1.5px);
+  background-size: 110px 90px;
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+.stars::after {
+  animation-delay: -2s;
+  background-size: 170px 130px;
+  opacity: 0.45;
+  transform: translate(2rem, 1rem);
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 5.25rem);
+  padding-block: 6rem 8rem;
+}
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.69;
+  margin: 0.6rem 0 1.5rem;
+  text-shadow: 0 0 36px rgba(214, 174, 98, 0.2);
+}
+.hero h1 span {
+  display: block;
+}
+.hero h1 span:first-child {
+  color: var(--gold-light);
+}
+.hero h1 span:last-child {
+  background: linear-gradient(180deg, #fff0c4, #bd8d3d);
+  background-clip: text;
+  color: transparent;
+  margin-left: 1.65rem;
+}
+.hero h2,
+.section-title h2,
+.page-intro h1,
+.daily-card h2,
+.tarot-today h2,
+.cosmic-form h2,
+.calculation-result h2,
+.reading-panel h2,
+.spread-picker h2,
+.intention h2,
+.deck-header h2,
+.result-page h2,
+.quiz-card h2,
+.dashboard-heading h1,
+.signed-out-state h1 {
+  font-family: var(--font-display), var(--font-thai), serif;
+}
+.hero h2 {
+  color: var(--lavender);
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-style: italic;
+  font-weight: 400;
+  margin: 0;
+}
+.hero-content > p:not(.eyebrow) {
+  color: #e1d8eb;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+.gold-rule {
+  align-items: center;
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  margin: 1rem auto;
+  width: min(18rem, 75%);
+}
+.gold-rule::before,
+.gold-rule::after {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  content: '';
+  height: 1px;
+  flex: 1;
+}
+.gold-rule span {
+  color: var(--gold-light);
+}
+.gold-rule.align-left {
+  margin-left: 0;
+}
+.button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 500;
+  gap: 0.75rem;
+  justify-content: center;
+  padding: 0.86rem 1.45rem;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+  width: fit-content;
+}
+.button:hover {
+  transform: translateY(-2px);
+}
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.button-primary {
+  background: linear-gradient(110deg, #7e4fb4, #a66bcc 45%, #c79464);
+  border-color: rgba(245, 217, 156, 0.7);
+  box-shadow:
+    0 0 28px rgba(156, 95, 202, 0.35),
+    inset 0 0 15px rgba(255, 255, 255, 0.13);
+}
+.button-primary:hover {
+  box-shadow: 0 0 34px rgba(214, 174, 98, 0.35);
+}
+.button-secondary {
+  background: rgba(55, 29, 90, 0.72);
+  border-color: var(--line);
+}
+.button-ghost {
+  background: transparent;
+  border-color: rgba(185, 154, 232, 0.25);
+}
+.full {
+  width: 100%;
+}
+.scroll-cue {
+  bottom: 1.6rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  left: 50%;
+  letter-spacing: 0.15em;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.scroll-cue span {
+  animation: float 1.4s ease-in-out infinite;
+  display: block;
+  font-size: 1.5rem;
+}
+@keyframes float {
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+.section {
+  padding-block: 7rem;
+}
+.section-title {
+  margin: 0 auto 3rem;
+  max-width: 44rem;
+  text-align: center;
+}
+.section-title h2 {
+  color: var(--gold-light);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  margin: 0;
+}
+.section-title p:last-child {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 1rem;
+}
+.glass-card {
+  background: linear-gradient(145deg, rgba(47, 24, 78, 0.82), rgba(18, 10, 39, 0.82));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+.service-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+.service-card {
+  border-radius: 1.25rem;
+  min-height: 17.5rem;
+  overflow: hidden;
+  padding: 2rem;
+  position: relative;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.service-card::before {
+  background: radial-gradient(circle, rgba(146, 85, 194, 0.24), transparent 62%);
+  content: '';
+  height: 12rem;
+  position: absolute;
+  right: -5rem;
+  top: -4rem;
+  width: 12rem;
+}
+.service-card:hover {
+  border-color: rgba(245, 217, 156, 0.65);
+  box-shadow:
+    0 24px 60px rgba(12, 5, 28, 0.65),
+    0 0 28px rgba(130, 72, 180, 0.18);
+  transform: translateY(-8px);
+}
+.service-card:nth-child(1),
+.service-card:nth-child(5) {
+  grid-column: span 2;
+}
+.card-index {
+  color: rgba(245, 217, 156, 0.35);
+  font-family: var(--font-display), serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  position: absolute;
+  right: 1.35rem;
+  top: 1.1rem;
+}
+.service-icon {
+  color: var(--gold-light);
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(214, 174, 98, 0.5));
+  font-family: serif;
+  font-size: 3rem;
+}
+.service-card h3 {
+  font-size: 1.15rem;
+  margin: 1.2rem 0 0.45rem;
+}
+.service-card p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 17rem;
+}
+.round-arrow {
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  bottom: 1.5rem;
+  display: grid;
+  height: 2.15rem;
+  place-items: center;
+  position: absolute;
+  right: 1.5rem;
+  width: 2.15rem;
+}
+
+.zodiac-section {
+  background: linear-gradient(180deg, transparent, rgba(47, 22, 78, 0.36), transparent);
+  padding-block: 6rem;
+  position: relative;
+}
+.zodiac-section::before {
+  border: 1px solid rgba(214, 174, 98, 0.08);
+  border-radius: 50%;
+  content: '';
+  height: 42rem;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 42rem;
+}
+.zodiac-orbit {
+  position: relative;
+}
+.orbit-center {
+  align-items: center;
+  background: radial-gradient(circle, rgba(214, 174, 98, 0.34), transparent 65%);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display), serif;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.orbit-center span {
+  color: var(--gold-light);
+  font-size: 3rem;
+}
+.orbit-center small {
+  color: var(--lavender);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+}
+.zodiac-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(12, 1fr);
+  position: relative;
+  z-index: 1;
+}
+.zodiac-mini {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-block: 2rem;
+  text-align: center;
+  transition: transform 0.25s;
+}
+.zodiac-mini:hover {
+  transform: translateY(-6px);
+}
+.zodiac-mini > span {
+  align-items: center;
+  background: rgba(30, 14, 55, 0.88);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  display: flex;
+  font-size: 1.6rem;
+  height: 4.4rem;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+  width: 4.4rem;
+}
+.zodiac-mini strong {
+  font-size: 0.86rem;
+}
+.zodiac-mini small {
+  color: var(--lavender);
+  font-family: var(--font-display), serif;
+}
+.zodiac-mini em {
+  color: #8f82a6;
+  font-size: 0.56rem;
+  font-style: normal;
+  margin-top: 0.25rem;
+}
+.daily-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1.15fr 0.85fr;
+}
+.daily-card,
+.tarot-today {
+  border-radius: 1.5rem;
+  min-height: 28rem;
+  overflow: hidden;
+  padding: 3rem;
+  position: relative;
+}
+.daily-card > div:first-child {
+  max-width: 62%;
+  position: relative;
+  z-index: 2;
+}
+.daily-card h2,
+.tarot-today h2 {
+  color: var(--gold-light);
+  font-size: 3rem;
+  margin: 0;
+}
+.quote {
+  color: #e6ddec;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+.score-row {
+  display: flex;
+  gap: 1.2rem;
+  margin-block: 2rem;
+}
+.score-row div {
+  display: flex;
+  flex-direction: column;
+}
+.score-row span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.score-row strong {
+  color: var(--gold-light);
+  font-size: 1.4rem;
+}
+.moon-art {
+  align-items: center;
+  background: radial-gradient(circle, rgba(121, 67, 169, 0.7), transparent 62%);
+  display: flex;
+  inset: 0 0 0 48%;
+  justify-content: center;
+  position: absolute;
+}
+.moon-art span {
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 30px rgba(245, 217, 156, 0.75));
+  font-size: 12rem;
+}
+.moon-art i {
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  height: 18rem;
+  position: absolute;
+  transform: rotate(-18deg) scaleY(0.35);
+  width: 18rem;
+}
+.tarot-today {
+  align-items: center;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.tarot-today h2 {
+  font-size: 2.5rem;
+}
+.tarot-today h3 {
+  color: var(--lavender);
+  margin: 0.4rem 0;
+}
+.tarot-today p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.tarot-visual,
+.tarot-face {
+  align-items: center;
+  background: radial-gradient(circle at 50% 46%, #8c65bf, #311557 55%, #120923);
+  border: 2px solid var(--gold);
+  border-radius: 0.8rem;
+  box-shadow:
+    0 0 25px rgba(170, 100, 218, 0.45),
+    inset 0 0 0 5px #24103f,
+    inset 0 0 0 6px var(--gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.tarot-visual {
+  aspect-ratio: 2/3;
+  padding: 1rem;
+}
+.tarot-visual strong {
+  color: var(--gold-light);
+  font-size: 4rem;
+  text-shadow: 0 0 20px #fff;
+}
+.tarot-visual i {
+  color: var(--gold-light);
+  font-family: var(--font-display), serif;
+}
+.cosmic-quote {
+  background: radial-gradient(circle, rgba(99, 49, 143, 0.45), transparent 55%);
+  border-block: 1px solid rgba(214, 174, 98, 0.12);
+  padding: 7rem 2rem;
+  text-align: center;
+}
+.cosmic-quote p {
+  color: var(--gold-light);
+  font-family: var(--font-display), var(--font-thai), serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-style: italic;
+  line-height: 1.7;
+}
+.cosmic-quote span {
+  color: var(--lavender);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+.page-intro {
+  padding-block: 6rem 3rem;
+  position: relative;
+  text-align: center;
+}
+.page-intro h1 {
+  color: var(--gold-light);
+  font-size: clamp(3.2rem, 7vw, 6.2rem);
+  font-weight: 500;
+  line-height: 0.95;
+  margin: 0;
+}
+.page-intro .lead {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 1.2rem auto;
+  max-width: 42rem;
+}
+.orb-symbol {
+  align-items: center;
+  background: radial-gradient(circle, rgba(137, 79, 182, 0.48), transparent 65%);
+  color: var(--gold-light);
+  display: flex;
+  font-size: 3.5rem;
+  height: 6rem;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  width: 6rem;
+}
+.experience-layout {
+  align-items: start;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 0.9fr 1.1fr;
+  padding-bottom: 7rem;
+}
+.zodiac-wheel {
+  aspect-ratio: 1;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  box-shadow:
+    0 0 60px rgba(112, 63, 162, 0.28),
+    inset 0 0 60px rgba(112, 63, 162, 0.18);
+  position: sticky;
+  top: 8rem;
+}
+.zodiac-wheel::before,
+.zodiac-wheel::after {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  content: '';
+  inset: 8%;
+  position: absolute;
+}
+.zodiac-wheel::after {
+  inset: 26%;
+}
+.wheel-core {
+  align-items: center;
+  background: radial-gradient(circle, #6c3f99, #170b31 64%);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  height: 32%;
+  justify-content: center;
+  left: 34%;
+  position: absolute;
+  top: 34%;
+  width: 32%;
+}
+.wheel-core span {
+  color: var(--gold-light);
+  font-size: 3.2rem;
+}
+.wheel-core strong {
+  font-size: 1.2rem;
+}
+.wheel-core small {
+  color: var(--lavender);
+  font-family: var(--font-display), serif;
+}
+.zodiac-wheel > button {
+  background: rgba(22, 10, 43, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--lavender);
+  cursor: pointer;
+  font-size: 1.45rem;
+  height: 3.4rem;
+  left: calc(50% - 1.7rem);
+  position: absolute;
+  top: calc(50% - 1.7rem);
+  transform: rotate(calc(var(--i) * 30deg)) translateY(-13rem) rotate(calc(var(--i) * -30deg));
+  width: 3.4rem;
+  z-index: 2;
+}
+.zodiac-wheel > button:nth-of-type(1) {
+  --i: 0;
+}
+.zodiac-wheel > button:nth-of-type(2) {
+  --i: 1;
+}
+.zodiac-wheel > button:nth-of-type(3) {
+  --i: 2;
+}
+.zodiac-wheel > button:nth-of-type(4) {
+  --i: 3;
+}
+.zodiac-wheel > button:nth-of-type(5) {
+  --i: 4;
+}
+.zodiac-wheel > button:nth-of-type(6) {
+  --i: 5;
+}
+.zodiac-wheel > button:nth-of-type(7) {
+  --i: 6;
+}
+.zodiac-wheel > button:nth-of-type(8) {
+  --i: 7;
+}
+.zodiac-wheel > button:nth-of-type(9) {
+  --i: 8;
+}
+.zodiac-wheel > button:nth-of-type(10) {
+  --i: 9;
+}
+.zodiac-wheel > button:nth-of-type(11) {
+  --i: 10;
+}
+.zodiac-wheel > button:nth-of-type(12) {
+  --i: 11;
+}
+.zodiac-wheel > button.active {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 18px rgba(214, 174, 98, 0.8);
+  color: var(--gold-light);
+}
+.reading-panel {
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+}
+.panel-top {
+  align-items: start;
+  display: flex;
+  justify-content: space-between;
+}
+.reading-panel h2 {
+  color: var(--gold-light);
+  font-size: 3rem;
+  margin: 0;
+}
+.reading-panel p {
+  color: var(--muted);
+}
+.period-tabs {
+  background: rgba(9, 4, 23, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  display: flex;
+  padding: 0.25rem;
+}
+.period-tabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0.55rem 0.7rem;
+}
+.period-tabs button.active {
+  background: #72469c;
+}
+.overall-score {
+  align-items: center;
+  background: linear-gradient(90deg, rgba(118, 83, 181, 0.28), transparent);
+  border-left: 2px solid var(--gold);
+  display: flex;
+  gap: 1rem;
+  margin-block: 2rem;
+  padding: 1rem 1.3rem;
+}
+.overall-score strong {
+  color: var(--gold-light);
+  font-family: var(--font-display), serif;
+  font-size: 3rem;
+}
+.overall-score span {
+  color: var(--muted);
+}
+.reading-summary {
+  line-height: 1.8;
+}
+.score-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-block: 2rem;
+}
+.score-list > div {
+  align-items: center;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 4rem 1fr 3rem;
+}
+.score-list span,
+.score-list strong {
+  font-size: 0.78rem;
+}
+.score-list i {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  height: 0.45rem;
+  overflow: hidden;
+}
+.score-list b,
+.quiz-progress span {
+  background: linear-gradient(90deg, var(--violet), var(--gold-light));
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+}
+.insight-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+.insight-grid > div {
+  background: rgba(10, 5, 26, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+.insight-grid span {
+  color: var(--gold-light);
+  font-size: 1.35rem;
+}
+.insight-grid h3 {
+  color: var(--gold-light);
+  font-size: 0.92rem;
+  margin: 0.45rem 0;
+}
+.insight-grid p {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  margin: 0;
+}
+.save-wrap {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.save-wrap small {
+  color: var(--lavender);
+}
+
+.tarot-experience {
+  padding-bottom: 7rem;
+}
+.spread-picker {
+  align-items: center;
+  border-radius: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+}
+.spread-picker h2,
+.intention h2,
+.deck-header h2 {
+  color: var(--gold-light);
+  font-size: 2rem;
+  margin: 0;
+}
+.spread-options {
+  display: flex;
+  gap: 0.75rem;
+}
+.spread-options button {
+  align-items: center;
+  background: rgba(14, 7, 31, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.8rem;
+  min-width: 12rem;
+  padding: 0.8rem;
+  text-align: left;
+}
+.spread-options button.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(214, 174, 98, 0.18);
+}
+.spread-options strong {
+  align-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  display: flex;
+  font-family: var(--font-display), serif;
+  font-size: 1.3rem;
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+.spread-options span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.86rem;
+}
+.spread-options small {
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+.intention {
+  align-items: center;
+  border-radius: 1.25rem;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: auto 1fr;
+  margin-top: 1rem;
+  padding: 2rem;
+}
+.intention > span {
+  color: var(--gold-light);
+  font-size: 4rem;
+}
+.intention p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.intention input,
+.cosmic-form input,
+.cosmic-form select,
+.auth-modal input,
+.settings-card input,
+.newsletter input {
+  background: rgba(7, 3, 19, 0.52);
+  border: 1px solid rgba(185, 154, 232, 0.24);
+  border-radius: 0.7rem;
+  color: var(--white);
+  min-height: 3rem;
+  outline: none;
+  padding: 0.7rem 0.9rem;
+  width: 100%;
+}
+.intention input:focus,
+.cosmic-form input:focus,
+.auth-modal input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(214, 174, 98, 0.08);
+}
+.deck-header {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  margin: 4rem 0 1.5rem;
+}
+.deck-header > strong {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.deck-header > strong span {
+  color: var(--gold-light);
+  font-size: 1.3rem;
+}
+.tarot-deck {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(13, 1fr);
+}
+.tarot-card {
+  aspect-ratio: 2/3;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  perspective: 800px;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.tarot-card:hover:not(:disabled) {
+  transform: translateY(-0.55rem);
+}
+.tarot-card:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.tarot-card.selected {
+  filter: drop-shadow(0 0 12px rgba(245, 217, 156, 0.8));
+  opacity: 1;
+  transform: translateY(-0.7rem);
+}
+.card-back {
+  align-items: center;
+  background: radial-gradient(circle, #603b8f, #1c0b38 70%);
+  border: 1px solid var(--gold);
+  border-radius: 0.36rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.card-back::before {
+  border: 1px solid rgba(214, 174, 98, 0.48);
+  border-radius: 50%;
+  content: '';
+  height: 70%;
+  position: absolute;
+  width: 130%;
+}
+.card-back i {
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  font-style: normal;
+}
+.card-back b {
+  color: var(--lavender);
+  font-size: 0.65rem;
+}
+.card-back small {
+  bottom: 0.18rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.4rem;
+  position: absolute;
+}
+.reveal-button {
+  margin: 2.5rem auto;
+}
+.tarot-results {
+  padding-top: 4rem;
+}
+.chosen-grid {
+  display: grid;
+  gap: 1rem;
+  justify-content: center;
+}
+.chosen-1 {
+  grid-template-columns: minmax(18rem, 30rem);
+}
+.chosen-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.chosen-card {
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+}
+.tarot-face {
+  aspect-ratio: 2/3;
+  margin: 0 auto 1.5rem;
+  max-width: 12rem;
+  padding: 0.8rem;
+  transition: transform 0.5s;
+  width: 100%;
+}
+.tarot-face.is-reversed {
+  transform: rotate(180deg);
+}
+.tarot-face > span,
+.tarot-face strong {
+  color: var(--gold-light);
+  font-family: var(--font-display), serif;
+  font-size: 0.7rem;
+  text-align: center;
+}
+.tarot-face > i {
+  color: var(--gold-light);
+  font-size: 4rem;
+  font-style: normal;
+}
+.chosen-card h3 {
+  color: var(--gold-light);
+  margin: 0.3rem 0;
+}
+.chosen-card h4 {
+  color: var(--lavender);
+  font-family: var(--font-display), serif;
+  margin: 0;
+}
+.chosen-card > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.card-advice {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.card-advice strong {
+  color: var(--gold-light);
+  font-size: 0.78rem;
+}
+.card-advice p {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.result-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.result-actions .save-wrap {
+  margin: 0;
+}
+
+.intro-card {
+  align-items: center;
+  border-radius: 1.5rem;
+  display: grid;
+  gap: 4rem;
+  grid-template-columns: 0.8fr 1.2fr;
+  margin-bottom: 7rem;
+  padding: 4rem;
+}
+.personality-orb,
+.number-orbit {
+  align-items: center;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(118, 83, 181, 0.65), transparent 66%);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 70px rgba(118, 83, 181, 0.4);
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.personality-orb {
+  color: var(--gold-light);
+  font-size: 6rem;
+}
+.personality-orb::before,
+.number-orbit::before {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  content: '';
+  inset: -1.5rem;
+  position: absolute;
+}
+.personality-orb span {
+  bottom: 25%;
+  font-family: var(--font-display), serif;
+  font-size: 1rem;
+  position: absolute;
+}
+.intro-card h2 {
+  color: var(--gold-light);
+  font-family: var(--font-display), var(--font-thai), serif;
+  font-size: 3rem;
+  line-height: 1.2;
+  margin: 0;
+}
+.intro-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.quiz-card,
+.result-page {
+  border-radius: 1.5rem;
+  margin-bottom: 7rem;
+  padding: 3rem;
+  text-align: center;
+}
+.quiz-progress {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  height: 0.35rem;
+  margin-bottom: 3rem;
+  overflow: hidden;
+}
+.quiz-card h2 {
+  color: var(--gold-light);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+.answer-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 2.5rem auto;
+  max-width: 48rem;
+}
+.answer-grid button {
+  align-items: center;
+  background: rgba(17, 8, 37, 0.55);
+  border: 1px solid rgba(185, 154, 232, 0.2);
+  border-radius: 1rem;
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  min-height: 6rem;
+  padding: 1.25rem;
+  text-align: left;
+}
+.answer-grid button:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+.answer-grid span {
+  align-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  display: flex;
+  flex: 0 0 auto;
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+.text-button {
+  background: transparent;
+  border: 0;
+  color: var(--lavender);
+  cursor: pointer;
+  padding: 0.7rem;
+}
+.text-button:disabled {
+  opacity: 0.3;
+}
+.mbti-code {
+  background: linear-gradient(180deg, #fff1c3, #b9863c);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display), serif;
+  font-size: clamp(5rem, 14vw, 10rem);
+  line-height: 0.8;
+}
+.result-page h2 {
+  color: var(--lavender);
+  font-size: 2.5rem;
+}
+.result-page .lead {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0 auto 2rem;
+  max-width: 43rem;
+}
+.compatibility {
+  color: var(--muted);
+}
+.compatibility strong {
+  color: var(--gold-light);
+}
+.disclaimer {
+  color: #837794;
+  display: block;
+  margin-top: 2rem;
+}
+
+.calculator-grid {
+  align-items: stretch;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 0.9fr 1.1fr;
+  padding-bottom: 7rem;
+}
+.cosmic-form,
+.calculator-art {
+  border-radius: 1.5rem;
+  min-height: 36rem;
+  padding: 2.5rem;
+}
+.cosmic-form h2,
+.calculation-result h2 {
+  color: var(--gold-light);
+  font-size: 2.5rem;
+  margin: 0 0 1.5rem;
+}
+.cosmic-form > label,
+.auth-modal label,
+.settings-card > label {
+  color: var(--muted);
+  display: grid;
+  font-size: 0.78rem;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.cosmic-form small {
+  color: #8e82a2;
+}
+.cosmic-form fieldset {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.cosmic-form legend {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-bottom: 0.6rem;
+}
+.choice-row {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+.choice-row label {
+  align-items: center;
+  background: rgba(7, 3, 19, 0.52);
+  border: 1px solid rgba(185, 154, 232, 0.2);
+  border-radius: 0.6rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.65rem;
+}
+.choice-row input {
+  accent-color: var(--violet);
+  min-height: unset;
+  width: auto;
+}
+.form-note {
+  display: block;
+  line-height: 1.5;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+.form-error {
+  color: #f0a8bf !important;
+  font-size: 0.78rem;
+}
+.form-success {
+  color: #aee7cb;
+  font-size: 0.78rem;
+}
+.calculator-art {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.calculator-art > h3 {
+  color: var(--gold-light);
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+.calculator-art > p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 28rem;
+}
+.number-orbit {
+  color: var(--gold-light);
+  font-family: var(--font-display), serif;
+  font-size: 8rem;
+  height: 18rem;
+  width: 18rem;
+}
+.cosmic-loader {
+  color: var(--lavender);
+}
+.cosmic-loader span {
+  animation: orbit 2s linear infinite;
+  color: var(--gold-light);
+  display: block;
+  font-size: 5rem;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.calculation-result {
+  max-width: 38rem;
+  width: 100%;
+}
+.result-number {
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 20px rgba(214, 174, 98, 0.35));
+  font-family: var(--font-display), serif;
+  font-size: 6rem;
+  line-height: 1;
+}
+.calculation-result > p:not(.eyebrow):not(.formula) {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.insight-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+.insight-list div {
+  background: rgba(8, 4, 21, 0.45);
+  border-left: 1px solid var(--gold);
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem 1rem;
+}
+.insight-list strong {
+  color: var(--gold-light);
+  font-size: 0.76rem;
+}
+.insight-list span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.formula {
+  background: rgba(214, 174, 98, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.modal-backdrop {
+  align-items: center;
+  background: rgba(4, 2, 13, 0.8);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 100;
+}
+.auth-modal {
+  border-radius: 1.5rem;
+  max-width: 28rem;
+  padding: 2.5rem;
+  position: relative;
+  text-align: center;
+  width: 100%;
+}
+.modal-close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.5rem;
+  position: absolute;
+  right: 1rem;
+  top: 0.7rem;
+}
+.auth-mark {
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 15px rgba(214, 174, 98, 0.6));
+  font-size: 3.5rem;
+}
+.auth-modal h2 {
+  color: var(--gold-light);
+  font-family: var(--font-display), var(--font-thai), serif;
+  font-size: 2rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.form-stack {
+  display: grid;
+  gap: 0.3rem;
+  text-align: left;
+}
+.auth-modal .text-button {
+  margin-top: 1rem;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  display: inline-block;
+  height: 1rem;
+  width: 1rem;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dashboard-shell {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 17rem 1fr;
+  padding-block: 4rem 7rem;
+}
+.dashboard-sidebar {
+  border-radius: 1.25rem;
+  padding: 2rem 1rem;
+  position: sticky;
+  top: 7rem;
+  text-align: center;
+}
+.profile-orb {
+  align-items: center;
+  background: linear-gradient(145deg, #9869c3, #3c185f);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  font-family: var(--font-display), serif;
+  font-size: 2rem;
+  height: 5rem;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  width: 5rem;
+}
+.dashboard-sidebar h2 {
+  color: var(--gold-light);
+  margin: 0;
+}
+.dashboard-sidebar > p {
+  color: var(--muted);
+  font-size: 0.72rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dashboard-sidebar nav {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+.dashboard-sidebar nav button,
+.logout-link {
+  background: transparent;
+  border: 0;
+  border-radius: 0.6rem;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.8rem;
+  text-align: left;
+}
+.dashboard-sidebar nav button span {
+  color: var(--gold-light);
+  display: inline-block;
+  margin-right: 0.7rem;
+  width: 1rem;
+}
+.dashboard-sidebar nav button.active {
+  background: rgba(118, 83, 181, 0.22);
+  color: var(--white);
+}
+.logout-link {
+  color: #d596aa;
+  margin-top: 1rem;
+  text-align: center;
+  width: 100%;
+}
+.dashboard-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.dashboard-heading h1 {
+  color: var(--gold-light);
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 0;
+}
+.dashboard-heading p:last-child {
+  color: var(--muted);
+}
+.stat-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 1rem;
+}
+.stat-grid > div {
+  align-items: center;
+  border-radius: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  padding: 1.4rem;
+}
+.stat-grid span {
+  color: var(--gold-light);
+  font-size: 1.8rem;
+  grid-row: span 2;
+  margin-right: 1rem;
+}
+.stat-grid strong {
+  color: var(--gold-light);
+  font-family: var(--font-display), serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+.stat-grid small {
+  color: var(--muted);
+}
+.history-block,
+.settings-card {
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+.block-heading {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+.block-heading h2,
+.settings-card h2 {
+  color: var(--gold-light);
+  margin: 0;
+}
+.block-heading span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.history-item {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto 1fr auto;
+  padding-block: 1rem;
+}
+.history-icon {
+  align-items: center;
+  background: rgba(118, 83, 181, 0.2);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold-light);
+  display: flex;
+  height: 3rem;
+  justify-content: center;
+  width: 3rem;
+}
+.history-item span {
+  color: #8f82a3;
+  font-size: 0.65rem;
+}
+.history-item h3 {
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  margin: 0.2rem 0;
+}
+.history-item p {
+  color: var(--muted);
+  display: -webkit-box;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.history-item button {
+  background: transparent;
+  border: 0;
+  color: var(--gold-light);
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+.empty-state {
+  padding: 4rem 1rem;
+  text-align: center;
+}
+.empty-state > span {
+  color: var(--gold-light);
+  font-size: 4rem;
+}
+.empty-state h3 {
+  color: var(--gold-light);
+}
+.empty-state p {
+  color: var(--muted);
+}
+.empty-state a {
+  color: var(--lavender);
+  text-decoration: underline;
+}
+.settings-card {
+  max-width: 40rem;
+}
+.toggle-row {
+  align-items: center !important;
+  display: flex !important;
+  flex-direction: row;
+}
+.toggle-row input {
+  accent-color: var(--violet);
+  min-height: auto;
+  width: auto;
+}
+.privacy-note {
+  background: rgba(118, 83, 181, 0.12);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  margin-block: 1.5rem;
+  padding: 1rem;
+}
+.privacy-note strong {
+  color: var(--gold-light);
+}
+.privacy-note p {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.danger-button {
+  background: transparent;
+  border: 0;
+  color: #d596aa;
+  cursor: pointer;
+  display: block;
+  margin-top: 1rem;
+  padding: 0.5rem;
+}
+.signed-out-state {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 72vh;
+  padding-block: 4rem;
+  text-align: center;
+}
+.signed-out-state > div {
+  border-radius: 1.5rem;
+  max-width: 42rem;
+  padding: 4rem;
+}
+.signed-out-state h1 {
+  color: var(--gold-light);
+  font-size: 3rem;
+  margin: 0.5rem 0;
+}
+.signed-out-state p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.site-footer {
+  background: #060312;
+  border-top: 1px solid var(--line);
+  padding-top: 4rem;
+}
+.footer-grid {
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  padding-bottom: 3rem;
+}
+.footer-copy {
+  line-height: 1.7;
+  max-width: 18rem;
+}
+.site-footer h3 {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+}
+.footer-links {
+  display: grid;
+  gap: 0.5rem;
+}
+.footer-links a {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.footer-links a:hover {
+  color: var(--gold-light);
+}
+.newsletter {
+  display: flex;
+  gap: 0.4rem;
+}
+.newsletter button {
+  background: linear-gradient(135deg, #74459e, #b05bdd);
+  border: 1px solid var(--gold);
+  border-radius: 0.6rem;
+  cursor: pointer;
+  width: 3.2rem;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #786d8a;
+  display: flex;
+  font-size: 0.65rem;
+  justify-content: space-between;
+  padding-block: 1.2rem;
+}
+
+@media (max-width: 1100px) {
+  .desktop-nav {
+    display: none;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+  .menu-button {
+    display: block;
+  }
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .service-card:nth-child(1),
+  .service-card:nth-child(5) {
+    grid-column: span 1;
+  }
+  .zodiac-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .orbit-center {
+    display: none;
+  }
+  .zodiac-wheel > button {
+    transform: rotate(calc(var(--i) * 30deg)) translateY(-10.8rem) rotate(calc(var(--i) * -30deg));
+  }
+  .tarot-deck {
+    grid-template-columns: repeat(10, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .shell {
+    width: calc(100% - 2rem);
+  }
+  .header-inner {
+    height: 4.5rem;
+  }
+  .brand strong {
+    font-size: 1.05rem;
+  }
+  .brand small {
+    font-size: 0.62rem;
+  }
+  .brand-moon {
+    font-size: 2.1rem;
+  }
+  .login-button {
+    display: none;
+  }
+  .mobile-nav {
+    top: 4.5rem;
+  }
+  .hero {
+    min-height: 42rem;
+  }
+  .hero-content {
+    justify-content: flex-end;
+    min-height: 42rem;
+    padding-bottom: 6rem;
+  }
+  .hero::before {
+    background-position: 68% center;
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      0deg,
+      var(--midnight) 2%,
+      rgba(8, 5, 24, 0.88) 35%,
+      rgba(8, 5, 24, 0.12) 90%
+    );
+  }
+  .hero h1 {
+    font-size: 4.5rem;
+  }
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+  .hero-content > p:not(.eyebrow) {
+    font-size: 0.95rem;
+  }
+  .section {
+    padding-block: 5rem;
+  }
+  .service-grid,
+  .daily-grid,
+  .experience-layout,
+  .calculator-grid,
+  .intro-card,
+  .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    min-height: 15rem;
+  }
+  .zodiac-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .daily-card > div:first-child {
+    max-width: 100%;
+  }
+  .moon-art {
+    opacity: 0.22;
+  }
+  .tarot-today {
+    grid-template-columns: 0.7fr 1.3fr;
+    padding: 1.5rem;
+  }
+  .page-intro {
+    padding-top: 4rem;
+  }
+  .zodiac-wheel {
+    margin: 0 auto;
+    max-width: 28rem;
+    position: relative;
+    top: auto;
+    width: 100%;
+  }
+  .zodiac-wheel > button {
+    transform: rotate(calc(var(--i) * 30deg)) translateY(-36vw) rotate(calc(var(--i) * -30deg));
+  }
+  .spread-picker {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .spread-options {
+    flex-direction: column;
+  }
+  .spread-options button {
+    min-width: 0;
+    width: 100%;
+  }
+  .tarot-deck {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .chosen-3 {
+    grid-template-columns: 1fr;
+  }
+  .intro-card {
+    gap: 2rem;
+    padding: 2rem;
+  }
+  .personality-orb {
+    margin: auto;
+    max-width: 18rem;
+    width: 100%;
+  }
+  .answer-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-sidebar {
+    position: relative;
+    top: auto;
+  }
+  .dashboard-sidebar nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+  .zodiac-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .zodiac-mini em {
+    display: none;
+  }
+  .daily-card {
+    padding: 1.5rem;
+  }
+  .tarot-today {
+    grid-template-columns: 1fr;
+  }
+  .tarot-visual {
+    margin: auto;
+    width: 9rem;
+  }
+  .panel-top,
+  .deck-header {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .reading-panel,
+  .cosmic-form,
+  .calculator-art,
+  .quiz-card,
+  .result-page {
+    padding: 1.4rem;
+  }
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+  .zodiac-wheel > button {
+    font-size: 1rem;
+    height: 2.5rem;
+    left: calc(50% - 1.25rem);
+    top: calc(50% - 1.25rem);
+    transform: rotate(calc(var(--i) * 30deg)) translateY(-37vw) rotate(calc(var(--i) * -30deg));
+    width: 2.5rem;
+  }
+  .wheel-core span {
+    font-size: 2rem;
+  }
+  .tarot-deck {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .intention {
+    grid-template-columns: 1fr;
+  }
+  .intention > span {
+    display: none;
+  }
+  .choice-row {
+    grid-template-columns: 1fr;
+  }
+  .number-orbit {
+    height: 14rem;
+    width: 14rem;
+  }
+  .footer-grid {
+    gap: 2rem;
+  }
+  .signed-out-state > div {
+    padding: 2rem 1.25rem;
+  }
+  .signed-out-state h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
